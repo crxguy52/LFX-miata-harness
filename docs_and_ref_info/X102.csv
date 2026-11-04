@@ -1,0 +1,39 @@
+TABLE 1,,,,
+,,,,
+Pin,"Size , Color",Circuit,Description,Destination
+1,0.8 RD / WH,440,ECM Battery Backup,Interconnect
+2,0.5 D - BU,1161,APP Sensor 1 Signal 2,Pedal E
+3,0.5 WH / BK,1164,5 - Volt Reference 2,Pedal F
+4,0.5 BN,1271,Low Reference,Pedal D
+5,0.5 L - BU,1162,APP Sensor 2 Signal,Pedal B
+6,0.5 TN,1274,5 - Volt Reference 3 ( LFX ),Pedal C
+7,0.5 PU,1272,Low Reference,Pedal A
+8,0.5 L - BU / WH,6311,Brake Pedal Switch Signal,Remove
+9,0.5 BN / WH,419,MIL Control,Interconnect
+10,0.5 D - GN / WH,465,Fuel Pump Relay Control,Remove *
+11,0.5 WH,1310,EVAP Canister Vent Solenoid,Remove
+12,0.5 D - GN,890,Fuel Tank Pressure Sensor,Remove
+13,0.5 GY,2709,5 - Volt Reference 1,Remove
+14,0.5 D - BU,1936,Fuel Level Sensor Signal,Remove
+15,0.5 BN / WH,6281,Low Reference,Remove
+16,-,,Not Used,
+17,0.5 GY,2701,5 - Volt Reference 2 ( LSA ) **,Remove
+18,0.5 L - BU,1937,Fuel Level Sensor Signal,Remove
+19,0.5 GY,2700,5 - Volt Reference 3 ( LFX ),Remove
+20,0.5 TN,5514,Low Reference,Remove
+21,0.5 OG / BK,380,A / C Refrigerant Pressure Sensor,Remove
+22,0.35 D - BU,5985,Serial Data Wake - Up Signal,Remove
+23-24,-,-,Not Used,
+25,0.5 D - GN,485,Throttle position Sensor 1 ( LSA ) **,Remove
+26,-,-,Not Used,
+27,0.5 PU,486,Throttle Position Sensor 2 ( LSA ) **,Remove
+28,0.5 TN,2752,5 Volt Reference 1 ( LSA ) **,Remove
+29,0.5 GY,2709,5 - Volt Reference 1 ( MV5 ),Remove
+30,0.5 BN / WH,6281,Low Reference ( MV5 ),Remove
+31,0.5 YE,5380,Clutch Pedal Position Sensor,Remove
+32-33,,,Not Used,
+34,0.5 TN / BK,2500,GMLAN Serial Data Bus +,Interconnect
+35,0.5 TN,2501,GMLAN Serial Data Bus,Interconnect
+36,0.8 BN,582,TAC Motor Control 1 ( LSA ) **,Remove
+37,0.8 YE,581,TAC Motor Control 2 ( LSA ) **,Remove
+38-40,-,-,Not Used,

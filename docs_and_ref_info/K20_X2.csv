@@ -1,0 +1,57 @@
+TABLE 1,,,
+,,,
+Pin,"Size , Color",Circuit,Function Option
+1-2,-,-,
+3,0.5 OG / BK,2919,Sensor Low Reference
+4-7,-,-,-
+8,0.5 BN / WH,6354,Output Speed High ( Replicated TOS ) Input Signal MV5
+9,0.35 TN / WH,585,Transmission Oil Temperature Sensor Signal MV5
+10,0.5 PU / WH,3110,Heated Oxygen Sensor High Signal Bank 1 Sensor ( 1 )
+11,0.5 PU / WH,3210,Heated Oxygen Sensor High Signal Bank 2 Sensor ( 1 )
+12,0.5 PU,3120,Heated Oxygen Sensor High Signal Bank 1 Sensor ( 2 )
+13,0.5 PU,3220,Heated Oxygen Sensor High Signal Bank 2 Sensor ( 2 )
+14,-,,
+15,0.5 L - BU,7564,Humidity Sensor Signal
+16,0.5 BN,582,Throttle Actuator Control Close
+17,-,-,
+18,0.5 TN,2917,Fuel Rail Pressure Sensor ( 5 ) Volt Reference 1
+19,0.5 YE,2918,Fuel Rail Pressure Sensor Signal
+20-22,-,-,-
+23,0.35 L - GN,5007,Reverse Switch Signal MV5 *
+24-25,-,,
+26,0.5 TN / WH,3111,Heated Oxygen Sensor Low Signal Bank 1 Sensor ( 1 )
+27,0.5 TN / WH,3211,Heated Oxygen Sensor Low Signal Bank 2 Sensor ( 1 )
+28,0.5 TN / WH,3121,Heated Oxygen Sensor Low Signal Bank 1 Sensor ( 2 )
+29,0.5 TN,3221,Heated Oxygen Sensor Low Signal Bank 2 Sensor ( 2 )
+30-31,-,-,-
+32,0.5 YE,581,Throttle Actuator Control Open
+33,-,-,-
+34,0.5 GY,2701,Throttle Position Sensor 5 - Volt Reference 4
+35,-,-,-
+36,0.5 D - BU,496,Knock Sensor Signal ( 1 )
+37,0.5 L - BU,1876,Knock Sensor Signal ( 2 )
+38-40,-,-,-
+41,0.5 GY / WH,3113,Heated Oxygen Sensor Heater Low Control Bank 1 Sensor ( 1 )
+42,0.5 GY / WH,3122,Heated Oxygen Sensor Heater Low Control Bank 1 Sensor ( 2 )
+43,0.5 L - GN,432,Manifold Absolute Pressure Sensor Signal -
+44,0.5 GY,2704,Manifold Absolute Pressure Sensor 5 - Volt Reference 3
+45-48,-,-,
+49,0.5 L - BU,6289,Induction Air Temperature Sensor Signal
+50,-,,
+51,0.5 DGN / WH,428,EVAP Canister Purge Solenoid Control
+52,0.5 YE,492,Mass Air Flow Sensor Signal
+53,0.5 BN,25,Charge Indicator Control
+54,0.5 TN,2752,Throttle Position Sensor Low Reference
+55,0.5 GY,23,Generator Field Duty Cycle Signal
+56,0.5 GY,1716,Knock Sensor Low Reference ( 1 )
+57,0.5 GY,2303,Knock Sensor Low Reference ( 2 )
+58,0.5 OG / BK,1786,Transmission Park / Neutral Signal ( 1 ) MYB
+59-60,,,
+61,0.5 L - GN,3212,Heated Oxygen Sensor Heater Low Control Bank 2 Sensor ( 1 )
+62,0.5 OG / WH,3223,Heated Oxygen Sensor Heater Low Control Bank 2 Sensor ( 2 )
+63,0.5 OG / BK,469,Manifold Absolute Pressure Sensor Low Reference
+64-68,-,-,
+69,0.5 TN,2760,Intake Air Temperature Sensor Low Reference
+70,0.5 LBU / WH,3630,Throttle Position Sensor ( SENT1 ) Signal
+71-72,-,,
+73,2 BK / WH,451,Signal Ground
