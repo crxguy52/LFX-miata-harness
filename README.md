@@ -40,33 +40,44 @@ tools/signal_table/                Signal_List.xlsx -> page-1 KiCad tables  (pdm
 tools/release/                     PDF export and revision releases       (pdm run export / release)
 ```
 
-## Updating the signal list
+## pdm commands
 
-The signal list on page 1 is made of native KiCad tables. They are **generated** from `docs_and_ref_info/Signal_List.xlsx`, so don't hand-edit them in KiCad; your edits would be overwritten on the next run.
+One-time setup, from the repo root:
+```
+pdm install                  # Python environment (openpyxl, pyyaml, pymupdf)
+scoop install gh             # GitHub CLI, only needed for releases
+gh auth login                # choose SSH; skip the SSH-key upload
+```
 
-1. Edit `docs_and_ref_info/Signal_List.xlsx`. Keep the layout: title in A1, header in row 2, one signal per row from row 3.
-2. **Close KiCad.** The script refuses to run while KiCad's lock file (`~harnesses.kicad_pro.lck` or `~harnesses.kicad_sch.lck`) exists, because KiCad would overwrite the change on its next save.
-3. From the repo root:
-   ```
-   pdm install                              # first time only
-   pdm run signal-table
-   ```
-4. Open the schematic and check page 1.
+Run these from the repo root. **Close KiCad first** for anything that changes files: the tools refuse to run while `~harnesses.kicad_pro.lck` or `~harnesses.kicad_sch.lck` exists, because KiCad's next save would overwrite their changes.
 
-What the script does:
-- replaces any previously generated tables, which it recognises by the fixed UUIDs of their cells. Cell UUIDs depend only on table/row/column, so an unchanged spreadsheet leaves the schematic unchanged and git diffs show only real edits
-- if you add or remove a spreadsheet column, update `min_column_widths` in the yaml to match (the script stops with an error otherwise)
-- writes a backup of `harnesses.kicad_sch` to `tmp/backups/` first
-- logs to `tmp/logs/`
+| Command | What it does |
+|---|---|
+| `pdm run signal-table` | Regenerate the page-1 signal list tables from `docs_and_ref_info/Signal_List.xlsx` |
+| `pdm run signal-table --force` | Same, ignoring a stale KiCad lock file |
+| `pdm run export` | Export the working tree to `pdf/harnesses.pdf` |
+| `pdm run export --ref rev4` | Export the schematic as it was at a tag or commit, to `pdf/harnesses_rev4.pdf` (gitignored) |
+| `pdm run export -o path.pdf` | Export to a custom path |
+| `pdm run release --dry-run` | Run the release checks (failures shown as warnings) and build the PDF; change nothing |
+| `pdm run release --notes "what changed"` | Make the next revision: bump Rev, commit, tag, push, publish a GitHub Release (asks y/n) |
+| `pdm run release --yes` | Same, without the y/n prompt |
+| `pdm run --list` | List all commands |
 
-Settings are in `tools/signal_table/config/signal_table.yaml`:
-- `table_first_signals`: where each of the three tables starts
-- `origin_x` / `origin_y`: table position
-- font size and row height
-- `color`: text and border colour (black). Delete it to fall back to the KiCad theme colour (blue notes in the default theme).
-- `char_width_ratio`: column-width estimate. Increase it if text wraps inside a cell.
+Logs for every command go to `tmp/logs/`.
 
-If a new row makes a table too long or too wide for the page, move a column break in `table_first_signals` or reduce `font_size`.
+## Signal list tables
+
+The signal list on page 1 is **generated** by `pdm run signal-table`. Edit `Signal_List.xlsx`, not the tables in KiCad: hand edits are overwritten on the next run.
+- Spreadsheet layout: title in A1 (shown above the first table), header in row 2, one signal per row from row 3.
+- A rerun on an unchanged spreadsheet leaves the schematic byte-identical, so git diffs show only real edits. A backup goes to `tmp/backups/` before every write.
+- Settings are in `tools/signal_table/config/signal_table.yaml`:
+  - `table_first_signals`: the signal each of the three tables starts at
+  - `origin_x` / `origin_y`: table position
+  - `font_size`, `row_height`
+  - `color`: black; delete it to use the KiCad theme colour
+  - `char_width_ratio`: column-width estimate; increase it if text wraps inside a cell
+  - `min_column_widths`: one entry per spreadsheet column; update it if you add or remove a column
+- If a table gets too long or too wide for the page, move a break in `table_first_signals` or reduce `font_size`.
 
 ## Revisions, releases and PDFs
 
@@ -78,13 +89,6 @@ your commits ──► pdm run release ──► Rev N+1 in title blocks ──�
                                    GitHub Release "Rev N+1" ◄── push ─┘
                                      └─ harnesses_revN+1.pdf
 ```
-
-| Command | What it does |
-|---|---|
-| `pdm run export` | Export the working tree to `pdf/harnesses.pdf` |
-| `pdm run export --ref rev4` | Export the schematic as it was at a tag or commit, to `pdf/harnesses_rev4.pdf` (gitignored) |
-| `pdm run release --dry-run` | Run the release checks (failures shown as warnings) and build the PDF; change nothing |
-| `pdm run release --notes "what changed"` | Make the next revision (see below) |
 
 `pdm run release`:
 1. Checks:
@@ -100,13 +104,6 @@ your commits ──► pdm run release ──► Rev N+1 in title blocks ──�
 
 If the export fails, the title blocks are put back. If the push or the GitHub Release fails, the script prints the exact commands to finish by hand. The PDF, release notes and a log of every command are in `tmp/release/` and `tmp/logs/`.
 
-One-time setup: `scoop install gh`, then `gh auth login`. Settings are in `tools/release/config/release.yaml`.
+Settings are in `tools/release/config/release.yaml`.
 
 Releases before rev4 (`harnesses_public_r1`, `_r2`, `_r3`, plus the Aug-2025 rev 4 export) are attached to the **legacy** release.
-
-## Images in the schematic
-
-Embedded images are stored base64-encoded inside the `.kicad_sch` file and copied into every PDF, so large ones bloat both.
-- Keep embedded PNGs at about 300 ppi at their printed size.
-- Prefer palettized (8-bit) PNGs for screenshots of tables and charts.
-- Where the source is tabular data, prefer a generated KiCad table.
