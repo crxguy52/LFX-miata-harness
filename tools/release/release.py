@@ -13,6 +13,7 @@ Steps:
 import argparse
 import datetime
 import logging
+import shutil
 import sys
 
 from . import git_ops, title_block
@@ -45,7 +46,7 @@ def preflight(cfg: dict, dry_run: bool) -> dict:
             raise ReleaseError(f"Tag {tag} already exists. Check the title-block rev.")
 
     checks = [git_ops.check_gh,
-              lambda: git_ops.check_repo_state(rel["branch"], rel["remote"]),
+              lambda: git_ops.check_repo_state(rel["branch"], rel["remote"], [paths["export_pdf"]]),
               lambda: git_ops.check_tracked(sheets),
               lambda: git_ops.check_prev_tag_pushed(prev_tag, rel["remote"]),
               tag_free]
@@ -63,6 +64,7 @@ def preflight(cfg: dict, dry_run: bool) -> dict:
         "changes": git_ops.changes_since(prev_tag),
         "date": datetime.date.today().isoformat(),
         "pdf": paths["release_dir"] / rel["pdf_name"].format(rev=new_rev),
+        "current_pdf": paths["export_pdf"],
         "notes_file": paths["release_dir"] / rel["notes_name"].format(rev=new_rev),
         "title": rel["title"].format(rev=new_rev),
     }
@@ -114,8 +116,10 @@ def run_release(notes: str | None, dry_run: bool, assume_yes: bool) -> None:
         log.error("Export failed; nothing committed")
         raise
     plan["notes_file"].write_text(body + "\n", encoding="utf-8")
+    shutil.copy2(plan["pdf"], plan["current_pdf"])  # tracked "latest" copy, committed below
 
-    git_ops.commit_and_tag(plan["sheets"], f"Release Rev {plan['new_rev']}", plan["tag"])
+    git_ops.commit_and_tag(plan["sheets"] + [plan["current_pdf"]],
+                           f"Release Rev {plan['new_rev']}", plan["tag"])
     gh_cmd = (f'gh release create {plan["tag"]} {_rel(plan["pdf"])} --verify-tag '
               f'--title "{plan["title"]}" --notes-file {_rel(plan["notes_file"])}')
     try:

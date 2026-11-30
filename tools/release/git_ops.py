@@ -4,7 +4,7 @@ import logging
 import shutil
 from pathlib import Path
 
-from .utilities import ReleaseError, run
+from .utilities import REPO_ROOT, ReleaseError, run
 
 log = logging.getLogger(__name__)
 
@@ -19,11 +19,13 @@ def check_gh() -> None:
         raise ReleaseError("gh is not logged in. Run `gh auth login` once.") from None
 
 
-def check_repo_state(branch: str, remote: str) -> None:
+def check_repo_state(branch: str, remote: str, regenerated: list[Path]) -> None:
+    """On `branch`, clean, not behind. Files in `regenerated` may be dirty: the release rewrites them."""
     current = run(["git", "branch", "--show-current"])
     if current != branch:
         raise ReleaseError(f"On branch '{current}'; releases are made from '{branch}'.")
-    dirty = run(["git", "status", "--porcelain", "--untracked-files=no"])
+    excludes = [f":(exclude){p.relative_to(REPO_ROOT).as_posix()}" for p in regenerated]
+    dirty = run(["git", "status", "--porcelain", "--untracked-files=no", "--", ".", *excludes])
     if dirty:
         raise ReleaseError("Uncommitted changes to tracked files. Commit them first, so the "
                            f"release commit only bumps the rev:\n{dirty}")

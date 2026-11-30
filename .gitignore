@@ -19,5 +19,5 @@ __pycache__/
 .venv/
 .pdm-python
 
-# Schematic PDF exports: published as GitHub Releases, not committed
-pdf/harnesses*.pdf
+# Per-ref exports (pdm run export --ref X). pdf/harnesses.pdf is tracked as the latest.
+pdf/harnesses_*.pdf

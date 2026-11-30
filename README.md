@@ -30,7 +30,7 @@ Every wire carries a **signal number**. The signal list table on page 1 says wha
 harnesses.kicad_pro / .kicad_sch   project + root sheet
 sch/                               sub-sheets
 lib/                               symbol library (wiring_lib) and page layouts
-pdf/                               reference PDFs (2002 Miata diagram, fuse box); exports land here, gitignored
+pdf/                               harnesses.pdf (latest schematic) + reference PDFs (2002 Miata diagram, fuse box)
 docs_and_ref_info/                 source spreadsheets, reference diagrams, datasheets, photos
   Signal_List.xlsx                 source of the page-1 signal list table
   LFX_Harness_Mods.xlsx            source of the LFX_TABLE connector tables
@@ -70,7 +70,7 @@ If a new row makes a table too long or too wide for the page, move a column brea
 
 ## Revisions, releases and PDFs
 
-Each schematic revision is a **git tag** (`rev4`, `rev5`, …) with a matching **GitHub Release** that has the PDF attached. The Releases page on GitHub is the revision history: one entry per rev, with notes and a one-click PDF. PDFs aren't committed, because each one would add a few MB to git history forever.
+Each schematic revision is a **git tag** (`rev4`, `rev5`, …) with a matching **GitHub Release** that has the PDF attached. The Releases page on GitHub is the revision history: one entry per rev, with notes and a one-click PDF. `pdf/harnesses.pdf` in the repo is always the latest version; older revisions live only on their releases.
 
 ```
 your commits ──► pdm run release ──► Rev N+1 in title blocks ──► commit + tag revN+1
@@ -81,8 +81,8 @@ your commits ──► pdm run release ──► Rev N+1 in title blocks ──�
 
 | Command | What it does |
 |---|---|
-| `pdm run export` | Export the working tree to `pdf/harnesses.pdf` (gitignored) for a quick look |
-| `pdm run export --ref rev4` | Export the schematic as it was at a tag or commit, to `pdf/harnesses_rev4.pdf` |
+| `pdm run export` | Export the working tree to `pdf/harnesses.pdf` |
+| `pdm run export --ref rev4` | Export the schematic as it was at a tag or commit, to `pdf/harnesses_rev4.pdf` (gitignored) |
 | `pdm run release --dry-run` | Run the release checks (failures shown as warnings) and build the PDF; change nothing |
 | `pdm run release --notes "what changed"` | Make the next revision (see below) |
 
@@ -95,7 +95,7 @@ your commits ──► pdm run release ──► Rev N+1 in title blocks ──�
    - `gh` is installed and logged in
 2. Shows the plan and the release notes (your `--notes` plus the commit subjects since the last tag), then asks y/n.
 3. Sets Rev N+1 in every sheet's title block, and today's date on the root sheet.
-4. Exports the PDF, commits "Release Rev N+1", tags `revN+1`, and pushes `main` and the tag.
+4. Exports the PDF, refreshes `pdf/harnesses.pdf`, commits both as "Release Rev N+1", tags `revN+1`, and pushes `main` and the tag.
 5. Creates the GitHub Release with the PDF attached.
 
 If the export fails, the title blocks are put back. If the push or the GitHub Release fails, the script prints the exact commands to finish by hand. The PDF, release notes and a log of every command are in `tmp/release/` and `tmp/logs/`.
