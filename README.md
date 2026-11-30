@@ -30,13 +30,14 @@ Every wire carries a **signal number**. The signal list table on page 1 says wha
 harnesses.kicad_pro / .kicad_sch   project + root sheet
 sch/                               sub-sheets
 lib/                               symbol library (wiring_lib) and page layouts
-pdf/                               exported schematic PDFs
+pdf/                               reference PDFs (2002 Miata diagram, fuse box); exports land here, gitignored
 docs_and_ref_info/                 source spreadsheets, reference diagrams, datasheets, photos
   Signal_List.xlsx                 source of the page-1 signal list table
   LFX_Harness_Mods.xlsx            source of the LFX_TABLE connector tables
   LFX_harness_mods_images/         rendered images of those connector tables
 oil_temp_sensor/                   oil temp sensor resistor calculator
-tools/signal_table/                script: Signal_List.xlsx -> page-1 KiCad tables
+tools/signal_table/                Signal_List.xlsx -> page-1 KiCad tables  (pdm run signal-table)
+tools/release/                     PDF export and revision releases       (pdm run export / release)
 ```
 
 ## Updating the signal list
@@ -48,7 +49,7 @@ The signal list on page 1 is made of native KiCad tables. They are **generated**
 3. From the repo root:
    ```
    pdm install                              # first time only
-   pdm run python -m tools.signal_table.main
+   pdm run signal-table
    ```
 4. Open the schematic and check page 1.
 
@@ -67,15 +68,41 @@ Settings are in `tools/signal_table/config/signal_table.yaml`:
 
 If a new row makes a table too long or too wide for the page, move a column break in `table_first_signals` or reduce `font_size`.
 
-## Exporting a PDF
+## Revisions, releases and PDFs
 
-Name exports by date, `pdf/harnesses_YYYY-MM-DD.pdf`, so it's clear which is which:
+Each schematic revision is a **git tag** (`rev4`, `rev5`, …) with a matching **GitHub Release** that has the PDF attached. The Releases page on GitHub is the revision history: one entry per rev, with notes and a one-click PDF. PDFs aren't committed, because each one would add a few MB to git history forever.
 
 ```
-"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe" sch export pdf -o pdf/harnesses_2026-11-30.pdf harnesses.kicad_sch
+your commits ──► pdm run release ──► Rev N+1 in title blocks ──► commit + tag revN+1
+                                                                      │
+                                   GitHub Release "Rev N+1" ◄── push ─┘
+                                     └─ harnesses_revN+1.pdf
 ```
 
-Older exports use revision suffixes (`harnesses_r1.pdf` … `_r3.pdf`).
+| Command | What it does |
+|---|---|
+| `pdm run export` | Export the working tree to `pdf/harnesses.pdf` (gitignored) for a quick look |
+| `pdm run export --ref rev4` | Export the schematic as it was at a tag or commit, to `pdf/harnesses_rev4.pdf` |
+| `pdm run release --dry-run` | Run the release checks (failures shown as warnings) and build the PDF; change nothing |
+| `pdm run release --notes "what changed"` | Make the next revision (see below) |
+
+`pdm run release`:
+1. Checks:
+   - KiCad is closed
+   - you're on `main` with no uncommitted changes, and not behind `origin`
+   - every sheet's title block shows the same Rev
+   - the next tag doesn't already exist
+   - `gh` is installed and logged in
+2. Shows the plan and the release notes (your `--notes` plus the commit subjects since the last tag), then asks y/n.
+3. Sets Rev N+1 in every sheet's title block, and today's date on the root sheet.
+4. Exports the PDF, commits "Release Rev N+1", tags `revN+1`, and pushes `main` and the tag.
+5. Creates the GitHub Release with the PDF attached.
+
+If the export fails, the title blocks are put back. If the push or the GitHub Release fails, the script prints the exact commands to finish by hand. The PDF, release notes and a log of every command are in `tmp/release/` and `tmp/logs/`.
+
+One-time setup: `scoop install gh`, then `gh auth login`. Settings are in `tools/release/config/release.yaml`.
+
+Releases before rev4 (`harnesses_public_r1`, `_r2`, `_r3`, plus the Aug-2025 rev 4 export) are attached to the **legacy** release.
 
 ## Images in the schematic
 

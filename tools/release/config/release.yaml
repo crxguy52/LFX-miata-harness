@@ -1,0 +1,25 @@
+# Configuration for tools/release (pdm run export / pdm run release).
+# Paths are relative to the repo root.
+
+paths:
+  root_schematic: harnesses.kicad_sch
+  export_pdf: pdf/harnesses.pdf          # default `pdm run export` output (gitignored)
+  release_dir: tmp/release               # PDFs built for releases
+  worktree_dir: tmp/worktrees            # scratch checkouts for `export --ref`
+  log_dir: tmp/logs
+  lock_files: [~harnesses.kicad_pro.lck, ~harnesses.kicad_sch.lck]
+
+# Sub-sheets whose title-block rev is bumped too (glob, relative to the repo root)
+sheet_glob: sch/*.kicad_sch
+
+# Tried in order; the first that exists is used. Falls back to kicad-cli on PATH.
+kicad_cli_candidates:
+  - C:/Program Files/KiCad/10.0/bin/kicad-cli.exe
+
+release:
+  branch: main
+  remote: origin
+  tag_prefix: rev                        # tag = rev<N>, matching the title-block Rev
+  pdf_name: harnesses_rev{rev}.pdf       # name of the PDF attached to the release
+  notes_name: notes_rev{rev}.md          # release notes file, written next to the PDF
+  title: Rev {rev}

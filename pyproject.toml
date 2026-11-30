@@ -15,3 +15,8 @@ distribution = false
 dev = [
     "pymupdf>=1.28.2",
 ]
+
+[tool.pdm.scripts]
+export = { cmd = "python -m tools.release.export", help = "Export the schematic PDF (pdf/harnesses.pdf, or --ref <tag>)" }
+release = { cmd = "python -m tools.release.release", help = "Bump rev, commit, tag, push, publish GitHub Release with the PDF" }
+signal-table = { cmd = "python -m tools.signal_table.main", help = "Regenerate the page-1 signal list tables from Signal_List.xlsx" }
