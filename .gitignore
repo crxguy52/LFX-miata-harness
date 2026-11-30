@@ -10,3 +10,11 @@ _autosave-*
 
 # Editor local history
 .history/
+
+# Project scratch (generated PDFs for review, logs, backups)
+tmp/
+
+# Python / pdm
+__pycache__/
+.venv/
+.pdm-python

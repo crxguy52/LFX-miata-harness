@@ -1,0 +1,50 @@
+# Configuration for tools/signal_table: Signal_List.xlsx -> KiCad tables on page 1.
+# Units: mm unless noted. Paths are relative to the repo root.
+
+paths:
+  xlsx: docs_and_ref_info/Signal_List.xlsx
+  schematic: harnesses.kicad_sch
+  log_dir: tmp/logs
+  backup_dir: tmp/backups   # also holds the scratch copy written before swapping it in
+
+# Present while KiCad has the project / schematic open. The script refuses to run if any exist.
+lock_files:
+  - ~harnesses.kicad_pro.lck
+  - ~harnesses.kicad_sch.lck
+
+spreadsheet:
+  title_cell: A1          # e.g. "Table Rev 4"; drawn as text above the first table
+  header_row: 2           # "Signal | Description | From"
+  first_data_row: 3
+
+# Each entry starts a new table at that signal number. Signals are in xlsx order.
+table_first_signals: [6, 1310, 4901]
+
+layout:
+  origin_x: 90.17         # left edge of the first table
+  origin_y: 16.51         # top edge of all tables
+  table_gap: 1.27         # horizontal gap between tables
+  row_height: 1.65
+  font_size: 0.8          # text height
+  header_bold: true
+  color: [0, 0, 0, 1]     # text + border colour as R G B (0-255) alpha (0-1); remove to use the KiCad theme colour
+  cell_margin: 0.25       # left/right/top/bottom padding inside a cell
+  # Estimated advance of one KiCad stroke-font character, as a fraction of font_size.
+  # Used only to auto-size column widths; tune if text spills over cell borders.
+  char_width_ratio: 0.95
+  min_column_widths: [6.0, 20.0, 9.0]
+  rev_text_offset_y: 0.8  # rev text baseline sits this far above the first table
+
+# Items replaced by the tables. Removed if present; harmless once they are gone.
+remove_uuids:
+  - bbb36b51-2705-485d-bfb4-8aab8111546c   # image: signal list column 2
+  - af6841aa-cadb-4b60-8fa3-b3b9cc556625   # image: signal list column 3
+  - 288e3068-9fe7-49f6-86fa-f037895170e6   # image: signal list column 1
+  - 7fc8bb80-b20a-45f7-ac3d-d10ffad2ac97   # text overlay: CAN1L (now in xlsx)
+  - 9cde7d33-c9b4-4f8b-afdc-743996a76cf6   # text overlay: CAN1H (now in xlsx)
+  - fa7be86f-738b-42cd-8841-896e15020687   # text overlay: Dedicated Battery Power (now in xlsx)
+
+# Fixed UUID for the generated rev-title text, so reruns can find and replace it.
+# Also the namespace for the table-cell UUIDs, which are derived from (table, row, column)
+# so an unchanged spreadsheet gives an unchanged schematic.
+rev_text_uuid: 5e1a1b7e-0000-4000-8000-5167a1157001

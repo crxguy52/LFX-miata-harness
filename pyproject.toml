@@ -1,0 +1,17 @@
+[project]
+name = "lfx-miata-harness-tools"
+version = "0.1.0"
+description = "Helper scripts for the NB Miata LFX swap harness KiCad project"
+requires-python = ">=3.10"
+dependencies = [
+    "openpyxl>=3.1",
+    "pyyaml>=6.0",
+]
+
+[tool.pdm]
+distribution = false
+
+[dependency-groups]
+dev = [
+    "pymupdf>=1.28.2",
+]
